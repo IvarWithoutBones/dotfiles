@@ -120,6 +120,7 @@ in
       ./modules/linux/wireshark.nix
       ./modules/linux/1password.nix
       ./modules/linux/nix-ld.nix
+      ./modules/linux/languages.nix
       ./modules/linux/hardware/audio.nix
       ./modules/linux/desktop/lockscreen.nix
       ./modules/linux/desktop/sessions.nix
