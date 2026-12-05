@@ -56,14 +56,14 @@
   home.packages = with pkgs; [
     wdisplays # Display configuration
     wl-clipboard # Clipboard utilities
-    waypipe # Graphical application forwarding over SSH
     nautilus # File manager
     loupe # Image viewer
   ];
 
   xdg = {
     mimeApps.defaultApplications = lib.mkIf config.xdg.mimeApps.enable {
-      "inode/directory" = "nautilus.desktop";
+      "inode/directory" = "org.gnome.Nautilus.desktop";
+      "inode/symlink" = "org.gnome.Nautilus.desktop";
       "image/svg+xml" = "org.gnome.Loupe.desktop";
       "image/png" = "org.gnome.Loupe.desktop";
       "image/jpeg" = "org.gnome.Loupe.desktop";
