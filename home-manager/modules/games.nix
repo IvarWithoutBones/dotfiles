@@ -20,6 +20,7 @@ in
     apotris
     shipwright
     sm64ex-practice-us
+    symphony-recomp
 
     celeste
     (loenn.override {

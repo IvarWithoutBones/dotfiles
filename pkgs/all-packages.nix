@@ -72,6 +72,8 @@ with pkgs;
 
   read-macos-alias = callPackage ./read-macos-alias { };
 
+  symphony-recomp = callPackage ./symphony-recomp { };
+
   sway-unwrapped = prev.sway-unwrapped.overrideAttrs (oldAttrs: {
     patches = oldAttrs.patches or [ ] ++ [
       (pkgs.fetchurl {

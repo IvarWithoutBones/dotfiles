@@ -45,10 +45,13 @@ let
 
           mkRule =
             rule:
-            (rulesFor "class" (lib.removeAttrs rule [ "app_id" ] // { class = rule.class or rule.app_id; }))
-            ++ lib.optional isSway (
-              rulesFor "app_id" (lib.removeAttrs rule [ "class" ] // { app_id = rule.app_id or rule.class; })
-            );
+            if (rule ? class) || (rule ? app_id) then
+              (rulesFor "class" (lib.removeAttrs rule [ "app_id" ] // { class = rule.class or rule.app_id; }))
+              ++ lib.optional isSway (
+                rulesFor "app_id" (lib.removeAttrs rule [ "class" ] // { app_id = rule.app_id or rule.class; })
+              )
+            else
+              [ rule ];
         in
         lib.flatten (lib.map mkRule rules);
     in
@@ -90,6 +93,7 @@ let
         ];
 
         ${workspaces.ws5} = mkWindowRules [
+          { title = "SymphonyRecomp v.*"; }
           { app_id = "sm64(ex|ex-practice-(us|jp|eu)|coopdx)"; }
           { app_id = "Apotris"; }
           { app_id = "factorio"; }
