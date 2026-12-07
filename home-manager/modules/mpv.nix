@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   programs.mpv = {
@@ -16,5 +21,10 @@
       vo = "gpu-next,"; # Trailing comma makes mpv try options not in the list as a fallback.
       hwdec = "nvdec,vaapi,drm,vulkan,auto,auto-copy";
     };
+  };
+
+  xdg.mimeApps.defaultApplications = lib.mkIf config.xdg.mimeApps.enable {
+    "video/*" = "mpv.desktop";
+    "audio/*" = "mpv.desktop";
   };
 }
