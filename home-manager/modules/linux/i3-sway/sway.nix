@@ -61,13 +61,19 @@
   ];
 
   xdg = {
-    mimeApps.defaultApplications = lib.mkIf config.xdg.mimeApps.enable {
-      "inode/directory" = "org.gnome.Nautilus.desktop";
-      "inode/symlink" = "org.gnome.Nautilus.desktop";
-      "image/svg+xml" = "org.gnome.Loupe.desktop";
-      "image/png" = "org.gnome.Loupe.desktop";
-      "image/jpeg" = "org.gnome.Loupe.desktop";
-      "image/jpg" = "org.gnome.Loupe.desktop";
+    # Configure default applications for mime types. Note that `xdg.mimeApps.defaultApplications` is not used
+    # because it does not support per-desktop ($XDG_CURRENT_DESKTOP) configuration, and we only want to set these defaults for Sway.
+    configFile."sway-mimeapps.list" = lib.mkIf config.xdg.mimeApps.enable {
+      text = lib.generators.toINI { } {
+        "Default Applications" = {
+          "inode/directory" = "org.gnome.Nautilus.desktop";
+          "inode/symlink" = "org.gnome.Nautilus.desktop";
+          "image/svg+xml" = "org.gnome.Loupe.desktop";
+          "image/png" = "org.gnome.Loupe.desktop";
+          "image/jpeg" = "org.gnome.Loupe.desktop";
+          "image/jpg" = "org.gnome.Loupe.desktop";
+        };
+      };
     };
 
     # Use xdg-desktop-portal-wlr for screen sharing and screenshots
@@ -87,7 +93,7 @@
           chooser_cmd = pkgs.writeShellScript "xdg-desktop-portal-wlr-sway-chooser" ''
             set -euo pipefail
 
-            # Output is "<monitor> <monitor | window id>"
+            # This allows the user to select a window or monitor. Output is "<monitor> <monitor | window id>"
             PICKED="$(${lib.getExe' config.wayland.windowManager.sway.package "swaymsg"} -t get_tree \
                 | ${lib.getExe pkgs.jq} -r '.. | select(.pid? and .visible?) |
                   "\(.rect.x+.window_rect.x),\(.rect.y+.window_rect.y) \(.window_rect.width)x\(.window_rect.height) \(.foreign_toplevel_identifier)"' \

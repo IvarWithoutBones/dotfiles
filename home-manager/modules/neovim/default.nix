@@ -478,10 +478,7 @@ in
   };
 
   xdg.mimeApps.defaultApplications = lib.mkIf config.xdg.mimeApps.enable {
-    "text/markdown" = "nvim.desktop";
-    "text/html" = "nvim.desktop";
-    "text/xml" = "nvim.desktop";
-    "text/plain" = "nvim.desktop";
+    "text/*" = "nvim.desktop";
     "application/x-shellscript" = "nvim.desktop";
   };
 }
