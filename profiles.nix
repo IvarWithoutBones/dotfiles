@@ -141,6 +141,7 @@ in
         ./home-manager/modules/linux/monitor-layout.nix
         ./home-manager/modules/linux/wireshark.nix
         ./home-manager/modules/linux/kde-connect.nix
+        ./home-manager/modules/linux/walker.nix
       ]
       ++ common.home-manager.modules;
     };
