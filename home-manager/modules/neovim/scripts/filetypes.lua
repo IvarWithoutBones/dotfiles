@@ -13,6 +13,7 @@ vim.filetype.add({
         frag = "glsl",
         geom = "glsl",
         comp = "glsl",
+        service = "systemd",
         ["rust-toolchain"] = "toml",
     },
     pattern = {
