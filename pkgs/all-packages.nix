@@ -42,6 +42,8 @@ with pkgs;
 
   dmenu-configured = callPackage ./dmenu-configured { };
 
+  dsv2gshark = callPackage ./dsv2gshark { };
+
   git-add-fuzzy = callPackage ./git-add-fuzzy { };
 
   git-checkout-fuzzy = callPackage ./git-checkout-fuzzy { };
