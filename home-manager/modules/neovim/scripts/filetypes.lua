@@ -14,6 +14,7 @@ vim.filetype.add({
         geom = "glsl",
         comp = "glsl",
         service = "systemd",
+        nft = "conf", -- nftables
         ["rust-toolchain"] = "toml",
     },
     pattern = {
